@@ -220,10 +220,6 @@
       <button type="submit">ส่งเคส</button>
     </form>
 
-    <div class="preview">
-      <h3>ตัวอย่างข้อความที่จะเด้งใน Teams</h3>
-      <div class="bubble" id="bubble"><span class="who">Workflows</span>เริ่มกรอกฟอร์มแล้วตัวอย่างจะขึ้นตรงนี้</div>
-    </div>
   </div>
 
 <script>
@@ -275,8 +271,7 @@
 
   function render() {
     $('daysAfter').textContent = daysAfter();
-    const f = collect(), v = x => x || '-';
-    const n = f.procedureDate && f.date ? Math.round((new Date(f.date) - new Date(f.procedureDate)) / 86400000) : null;
+    return;
     $('bubble').innerHTML = '<span class="who">Workflows</span>' + [
       '📋 เคส VIP ใหม่',
       `วันที่: ${thDate(f.date)}`,
