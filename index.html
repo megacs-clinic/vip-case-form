@@ -14,11 +14,6 @@
     padding: 20px 12px 60px;
     color: #111827;
   }
-  .mock-banner {
-    max-width: 520px; margin: 0 auto 12px; padding: 8px 12px;
-    background: #fef3c7; color: #92400e; border: 1px solid #fde68a;
-    border-radius: 10px; font-size: 12.5px; text-align: center;
-  }
   .card {
     max-width: 520px; margin: 0 auto; background: #fff;
     border-radius: 18px; box-shadow: 0 8px 30px rgba(0,0,0,0.08); overflow: hidden;
@@ -55,7 +50,7 @@
     font-size: 15px; color: #111827; background: #fafafa; font-family: inherit;
   }
   input:focus, select:focus, textarea:focus { outline: none; border-color: #be185d; background: #fff; }
-  input.invalid { border-color: #dc2626; background: #fef2f2; }
+  input.invalid, select.invalid, textarea.invalid { border-color: #dc2626; background: #fef2f2; }
   .err-text { color: #dc2626; font-size: 12px; margin-top: 4px; display: none; }
   textarea { resize: vertical; min-height: 90px; }
   .hn-wrap { position: relative; }
@@ -72,20 +67,30 @@
     user-select: none;
   }
   .chip input:checked + span { background: #fdf2f8; border-color: #be185d; color: #be185d; font-weight: 600; }
+  .chips.invalid .chip span { border-color: #dc2626; background: #fef2f2; }
   .other { margin-top: 8px; display: none; }
+  .opts { display: grid; gap: 8px; }
+  .opt { position: relative; }
+  .opt input { position: absolute; opacity: 0; pointer-events: none; }
+  .opt .oc {
+    display: flex; gap: 10px; align-items: flex-start; padding: 12px;
+    border: 1.5px solid #e5e7eb; border-radius: 12px; background: #fafafa; cursor: pointer;
+  }
+  .opt .ic { font-size: 18px; line-height: 1.2; }
+  .opt b { display: block; font-size: 14px; color: #111827; }
+  .opt small { display: block; font-size: 12px; color: #6b7280; margin-top: 2px; }
+  .opt input:checked + .oc { border-color: #be185d; background: #fdf2f8; }
+  .opt input:checked + .oc b { color: #be185d; }
+  .opt input:focus-visible + .oc { outline: 2px solid #be185d; outline-offset: 2px; }
+  .opts.invalid .opt .oc { border-color: #dc2626; background: #fef2f2; }
   .days { font-size: 12px; color: #7e22ce; margin-top: 4px; min-height: 16px; }
+  .days.warn { color: #dc2626; }
   button {
     width: 100%; padding: 14px; border: none; border-radius: 10px;
     background: linear-gradient(135deg, #be185d, #7e22ce); color: #fff;
     font-size: 16px; font-weight: 700; cursor: pointer; margin: 18px 0 20px;
   }
-  .preview { margin: 0 20px 22px; }
-  .preview h3 { font-size: 13px; color: #6b7280; margin: 0 0 6px; font-weight: 600; }
-  .bubble {
-    background: #292929; color: #f3f4f6; border-radius: 12px; padding: 12px 14px;
-    font-size: 13.5px; line-height: 1.6; white-space: pre-wrap; min-height: 60px;
-  }
-  .bubble .who { color: #a5b4fc; font-size: 12px; display: block; margin-bottom: 4px; }
+  button:disabled { opacity: .6; cursor: default; }
 </style>
 </head>
 <body>
@@ -217,6 +222,16 @@
         <textarea id="detail" placeholder="ลูกค้าแจ้งอะไร / ตอบไปแล้วว่าอะไร / ขั้นต่อไป" required></textarea>
       </div>
 
+      <!-- 5 -->
+      <div class="section"><span class="num">5</span>ผลการดูแล <span class="req" style="color:#be185d">*</span></div>
+      <div class="field">
+        <div class="opts" id="outcomes" role="radiogroup" aria-label="ผลการดูแล">
+          <label class="opt"><input type="radio" name="outcome" value="ปิดจบที่ CS"><span class="oc"><span class="ic">✅</span><span><b>ปิดจบที่ CS</b><small>ลูกค้าเข้าใจแล้ว ไม่ต้องดำเนินการต่อ</small></span></span></label>
+          <label class="opt"><input type="radio" name="outcome" value="ส่งต่อหน้าสาขา"><span class="oc"><span class="ic">🏥</span><span><b>ส่งต่อหน้าสาขา</b><small>ส่งให้สาขา / หมอดูแลต่อ</small></span></span></label>
+          <label class="opt"><input type="radio" name="outcome" value="รอติดตาม"><span class="oc"><span class="ic">⏳</span><span><b>รอติดตาม</b><small>นัดดูอาการ / รอข้อมูล แล้วกลับมาอัปเดตผล</small></span></span></label>
+        </div>
+      </div>
+
       <button type="submit">ส่งเคส</button>
     </form>
 
@@ -224,30 +239,45 @@
 
 <script>
   const $ = id => document.getElementById(id);
-  $('date').valueAsDate = new Date();
+
+  // วันที่วันนี้ตามเวลาเครื่อง (ไม่ใช่ UTC)
+  function todayLocal() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+  $('date').value = todayLocal();
 
   // HN: numbers only
   $('hn').addEventListener('input', e => {
     const raw = e.target.value, clean = raw.replace(/\D/g, '');
     $('hnErr').style.display = raw !== clean ? 'block' : 'none';
     e.target.value = clean;
-    render();
   });
 
-  // other fields
-  $('procType').addEventListener('change', () => {
-    $('procOther').style.display = $('procType').value === 'อื่นๆ' ? 'block' : 'none';
-  });
-  $('areaOtherChk').addEventListener('change', e => {
-    $('areaOther').style.display = e.target.checked ? 'block' : 'none';
-  });
+  // "อื่นๆ" fields
+  function syncOther() {
+    const p = $('procType').value === 'อื่นๆ';
+    $('procOther').style.display = p ? 'block' : 'none';
+    $('procOther').required = p;
+    const a = $('areaOtherChk').checked;
+    $('areaOther').style.display = a ? 'block' : 'none';
+    $('areaOther').required = a;
+  }
+  $('procType').addEventListener('change', syncOther);
+  $('areaOtherChk').addEventListener('change', syncOther);
 
-  // days after procedure
-  function daysAfter() {
+  // days between procedure and report date
+  function dayDiff() {
     const p = $('procDate').value, d = $('date').value;
-    if (!p || !d) return '';
-    const n = Math.round((new Date(d) - new Date(p)) / 86400000);
-    return n < 0 ? '⚠️ วันที่ทำหัตถการอยู่หลังวันแจ้งเคส' : `→ ลูกค้าแจ้งหลังทำ ${n} วัน (D+${n})`;
+    if (!p || !d) return null;
+    return Math.round((new Date(d) - new Date(p)) / 86400000);
+  }
+  function render() {
+    const n = dayDiff(), el = $('daysAfter');
+    el.classList.toggle('warn', n !== null && n < 0);
+    el.textContent = n === null ? '' : n < 0
+      ? '⚠️ วันที่ทำหัตถการอยู่หลังวันแจ้งเคส กรุณาตรวจสอบ'
+      : `→ ลูกค้าแจ้งหลังทำ ${n} วัน (D+${n})`;
   }
 
   function thDate(v) {
@@ -257,37 +287,27 @@
   }
 
   function collect() {
+    const t = x => x.trim();
     const areas = [...document.querySelectorAll('#areas input:checked')]
-      .map(c => c.value === 'อื่นๆ' ? ($('areaOther').value || 'อื่นๆ') : c.value);
-    const proc = $('procType').value === 'อื่นๆ' ? ($('procOther').value || 'อื่นๆ') : $('procType').value;
+      .map(c => c.value === 'อื่นๆ' ? t($('areaOther').value) : c.value);
+    const proc = $('procType').value === 'อื่นๆ' ? t($('procOther').value) : $('procType').value;
     return {
-      date: $('date').value, hn: $('hn').value, customerName: $('customerName').value,
+      date: $('date').value, hn: $('hn').value, customerName: t($('customerName').value),
       csName: $('csName').value, branch: $('branch').value,
       procedureDate: $('procDate').value, procedure: proc, area: areas.join(', '),
-      dr: $('dr').value, ca: $('ca').value, cc: $('cc').value, cr: $('cr').value, nurse: $('nurse').value,
-      category: $('category').value, detail: $('detail').value
+      dr: t($('dr').value), ca: t($('ca').value), cc: t($('cc').value), cr: t($('cr').value), nurse: t($('nurse').value),
+      category: $('category').value, detail: t($('detail').value),
+      outcome: (document.querySelector('input[name=outcome]:checked') || {}).value || ''
     };
   }
 
-  function render() {
-    $('daysAfter').textContent = daysAfter();
-    return;
-    $('bubble').innerHTML = '<span class="who">Workflows</span>' + [
-      '📋 เคส VIP ใหม่',
-      `วันที่: ${thDate(f.date)}`,
-      `ลูกค้า: ${v(f.customerName)}  ·  HN ${v(f.hn)}`,
-      `สาขา: ${v(f.branch)}`,
-      `▶️ หัตถการ: ${v(f.procedure)} · ${v(f.area)}`,
-      `วันที่ทำ: ${thDate(f.procedureDate)}${n !== null && n >= 0 ? ` (D+${n})` : ''}`,
-      `CR ${v(f.cr)} · CA ${v(f.ca)} · CC ${v(f.cc)} · DR ${v(f.dr)} · N ${v(f.nurse)}`,
-      `ประเภท: ${v(f.category)}`,
-      `รายละเอียด: ${v(f.detail)}`,
-      `CS: ${v(f.csName)}`
-    ].map(s => s.replace(/</g, '&lt;')).join('\n');
-  }
+  // clear red state as the user fixes things
   document.querySelectorAll('input,select,textarea').forEach(el => {
-    el.addEventListener('input', render); el.addEventListener('change', render);
+    const clear = () => { if (el.value.trim()) el.classList.remove('invalid'); render(); };
+    el.addEventListener('input', clear); el.addEventListener('change', clear);
   });
+  document.querySelectorAll('#areas input').forEach(c => c.addEventListener('change', () => $('areas').classList.remove('invalid')));
+  document.querySelectorAll('input[name=outcome]').forEach(r => r.addEventListener('change', () => $('outcomes').classList.remove('invalid')));
   render();
 
   const TEAMS_WEBHOOK_URL = "https://default6e3bad2b0568436188590d6886bcd4.60.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/c28e9ffa793449f7a700ebae02ec9da5/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=07Ccj5Nd46xlou5yLoKoyWAHVqia6t1tHLhTxIbaWgg";
@@ -295,7 +315,7 @@
   function buildMessage(f) {
     const v = x => (x && String(x).trim()) || '-';
     const esc = x => String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-    const n = f.procedureDate && f.date ? Math.round((new Date(f.date) - new Date(f.procedureDate)) / 86400000) : null;
+    const n = dayDiff();
     return [
       '📋 เคส VIP ใหม่',
       `วันที่: ${thDate(f.date)}`,
@@ -306,20 +326,39 @@
       `CR ${v(f.cr)} · CA ${v(f.ca)} · CC ${v(f.cc)} · DR ${v(f.dr)} · N ${v(f.nurse)}`,
       `ประเภท: ${v(f.category)}`,
       `รายละเอียด: ${v(f.detail)}`,
+      `ผลการดูแล: ${v(f.outcome)}`,
       `CS: ${v(f.csName)}`
     ].map(l => '<p>' + esc(l) + '</p>').join('');
   }
 
   $('vipForm').addEventListener('submit', async e => {
     e.preventDefault();
+    syncOther();
+    const msgs = [];
     let ok = true;
     document.querySelectorAll('[required]').forEach(el => {
-      const bad = !el.value;
+      const bad = !el.value.trim();
       el.classList.toggle('invalid', bad);
       if (bad) ok = false;
     });
-    if (!document.querySelector('#areas input:checked')) ok = false;
-    if (!ok) { alertBox('❌ กรอกช่องที่มี * ให้ครบ และเลือกบริเวณอย่างน้อย 1 จุด', false); return; }
+    if (!ok) msgs.push('กรอกช่องที่มี * ให้ครบ');
+    const noArea = !document.querySelector('#areas input:checked');
+    $('areas').classList.toggle('invalid', noArea);
+    if (noArea) msgs.push('เลือกบริเวณอย่างน้อย 1 จุด');
+    const noOutcome = !document.querySelector('input[name=outcome]:checked');
+    $('outcomes').classList.toggle('invalid', noOutcome);
+    if (noOutcome) msgs.push('เลือกผลการดูแล');
+    const n = dayDiff();
+    if (n !== null && n < 0) {
+      $('procDate').classList.add('invalid');
+      msgs.push('วันที่ทำหัตถการต้องไม่อยู่หลังวันแจ้งเคส');
+    }
+    if (msgs.length) {
+      alertBox('❌ ' + msgs.join(' · '), false);
+      const first = document.querySelector('.invalid');
+      if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
 
     const f = collect();
     const payload = { ...f, message: buildMessage(f) };
@@ -332,8 +371,9 @@
       if (!res.ok) throw new Error('HTTP ' + res.status);
       alertBox('✅ ส่งเคสเรียบร้อยแล้ว', true);
       $('vipForm').reset();
-      document.querySelectorAll('.other').forEach(x => x.style.display = 'none');
-      $('date').valueAsDate = new Date();
+      document.querySelectorAll('.invalid').forEach(x => x.classList.remove('invalid'));
+      syncOther();
+      $('date').value = todayLocal();
       render();
     } catch (err) {
       alertBox('❌ ส่งไม่สำเร็จ กรุณาลองใหม่ (' + err.message + ')', false);
