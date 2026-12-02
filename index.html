@@ -12,112 +12,80 @@
     background: linear-gradient(135deg, #fdf2f8 0%, #f5f3ff 100%);
     min-height: 100vh;
     padding: 20px 12px 60px;
+    color: #111827;
+  }
+  .mock-banner {
+    max-width: 520px; margin: 0 auto 12px; padding: 8px 12px;
+    background: #fef3c7; color: #92400e; border: 1px solid #fde68a;
+    border-radius: 10px; font-size: 12.5px; text-align: center;
   }
   .card {
-    max-width: 480px;
-    margin: 0 auto;
-    background: #ffffff;
-    border-radius: 18px;
-    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
-    overflow: hidden;
+    max-width: 520px; margin: 0 auto; background: #fff;
+    border-radius: 18px; box-shadow: 0 8px 30px rgba(0,0,0,0.08); overflow: hidden;
   }
   .header {
     background: linear-gradient(135deg, #be185d, #7e22ce);
-    color: #fff;
-    padding: 24px 20px 20px;
-    text-align: center;
+    color: #fff; padding: 24px 20px 20px; text-align: center;
   }
   .header .badge {
-    display: inline-block;
-    background: rgba(255,255,255,0.18);
-    padding: 4px 12px;
-    border-radius: 999px;
-    font-size: 12px;
-    letter-spacing: 0.5px;
-    margin-bottom: 8px;
+    display: inline-block; background: rgba(255,255,255,0.18);
+    padding: 4px 12px; border-radius: 999px; font-size: 12px; margin-bottom: 8px;
   }
-  .header h1 {
-    margin: 0;
-    font-size: 22px;
-    font-weight: 700;
+  .header h1 { margin: 0; font-size: 22px; }
+  .header p { margin: 6px 0 0; font-size: 13px; opacity: .9; }
+  form { padding: 8px 20px 4px; }
+  .section {
+    margin: 18px 0 6px; padding-bottom: 6px; border-bottom: 1px solid #f3e8ff;
+    display: flex; align-items: center; gap: 8px;
+    font-size: 14px; font-weight: 700; color: #7e22ce;
   }
-  .header p {
-    margin: 6px 0 0;
-    font-size: 13px;
-    opacity: 0.9;
+  .section .num {
+    width: 22px; height: 22px; border-radius: 50%; background: #f3e8ff;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 12px;
   }
-  form {
-    padding: 20px 20px 8px;
-  }
-  .field {
-    margin-bottom: 16px;
-  }
-  label {
-    display: block;
-    font-size: 13.5px;
-    font-weight: 600;
-    color: #374151;
-    margin-bottom: 6px;
-  }
+  .field { margin: 12px 0; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  @media (max-width: 420px) { .row3 { grid-template-columns: 1fr 1fr; } }
+  label { display: block; font-size: 13px; font-weight: 600; color: #374151; margin-bottom: 5px; }
   label .req { color: #be185d; }
-  input[type="date"],
-  input[type="text"],
-  select,
-  textarea {
-    width: 100%;
-    padding: 12px 14px;
-    border: 1.5px solid #e5e7eb;
-    border-radius: 10px;
-    font-size: 15px;
-    color: #111827;
-    background: #fafafa;
-    font-family: inherit;
+  label .hint { font-weight: 400; color: #9ca3af; font-size: 12px; }
+  input[type="date"], input[type="text"], select, textarea {
+    width: 100%; padding: 11px 12px; border: 1.5px solid #e5e7eb; border-radius: 10px;
+    font-size: 15px; color: #111827; background: #fafafa; font-family: inherit;
   }
-  input:focus, select:focus, textarea:focus {
-    outline: none;
-    border-color: #be185d;
-    background: #fff;
+  input:focus, select:focus, textarea:focus { outline: none; border-color: #be185d; background: #fff; }
+  input.invalid { border-color: #dc2626; background: #fef2f2; }
+  .err-text { color: #dc2626; font-size: 12px; margin-top: 4px; display: none; }
+  textarea { resize: vertical; min-height: 90px; }
+  .hn-wrap { position: relative; }
+  .hn-wrap span {
+    position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+    color: #9ca3af; font-size: 15px; pointer-events: none;
   }
-  textarea {
-    resize: vertical;
-    min-height: 90px;
+  .hn-wrap input { padding-left: 42px; letter-spacing: .5px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip input { display: none; }
+  .chip span {
+    display: inline-block; padding: 7px 12px; border-radius: 999px;
+    border: 1.5px solid #e5e7eb; background: #fafafa; font-size: 13.5px; cursor: pointer;
+    user-select: none;
   }
+  .chip input:checked + span { background: #fdf2f8; border-color: #be185d; color: #be185d; font-weight: 600; }
+  .other { margin-top: 8px; display: none; }
+  .days { font-size: 12px; color: #7e22ce; margin-top: 4px; min-height: 16px; }
   button {
-    width: 100%;
-    padding: 14px;
-    border: none;
-    border-radius: 10px;
-    background: linear-gradient(135deg, #be185d, #7e22ce);
-    color: #fff;
-    font-size: 16px;
-    font-weight: 700;
-    cursor: pointer;
-    margin: 8px 0 20px;
+    width: 100%; padding: 14px; border: none; border-radius: 10px;
+    background: linear-gradient(135deg, #be185d, #7e22ce); color: #fff;
+    font-size: 16px; font-weight: 700; cursor: pointer; margin: 18px 0 20px;
   }
-  button:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
+  .preview { margin: 0 20px 22px; }
+  .preview h3 { font-size: 13px; color: #6b7280; margin: 0 0 6px; font-weight: 600; }
+  .bubble {
+    background: #292929; color: #f3f4f6; border-radius: 12px; padding: 12px 14px;
+    font-size: 13.5px; line-height: 1.6; white-space: pre-wrap; min-height: 60px;
   }
-  #msg {
-    display: none;
-    margin: 0 20px 20px;
-    padding: 12px 14px;
-    border-radius: 10px;
-    font-size: 14px;
-    text-align: center;
-  }
-  #msg.ok {
-    display: block;
-    background: #ecfdf5;
-    color: #047857;
-    border: 1px solid #a7f3d0;
-  }
-  #msg.err {
-    display: block;
-    background: #fef2f2;
-    color: #b91c1c;
-    border: 1px solid #fecaca;
-  }
+  .bubble .who { color: #a5b4fc; font-size: 12px; display: block; margin-bottom: 4px; }
 </style>
 </head>
 <body>
@@ -125,132 +93,265 @@
     <div class="header">
       <span class="badge">MEGA CLINIC · CS</span>
       <h1>📋 เคส VIP</h1>
-      <p>บันทึกเคสลูกค้า แจ้งเข้า Teams ทันที</p>
+      <p>บันทึกเคสลูกค้า แจ้งเข้า Teams และลงชีททันที</p>
     </div>
 
-    <form id="vipForm">
-      <div class="field">
-        <label>วันที่ <span class="req">*</span></label>
-        <input type="date" id="date" required>
-      </div>
+    <form id="vipForm" novalidate>
 
+      <!-- 1 -->
+      <div class="section"><span class="num">1</span>ข้อมูลลูกค้า</div>
+      <div class="row">
+        <div class="field">
+          <label>วันที่แจ้งเคส <span class="req">*</span></label>
+          <input type="date" id="date" required>
+        </div>
+        <div class="field">
+          <label>HN <span class="req">*</span> <span class="hint">(ตัวเลขเท่านั้น)</span></label>
+          <div class="hn-wrap">
+            <span>HN</span>
+            <input type="text" id="hn" inputmode="numeric" pattern="[0-9]*" maxlength="12" placeholder="12345" required>
+          </div>
+          <div class="err-text" id="hnErr">กรอกได้เฉพาะตัวเลข</div>
+        </div>
+      </div>
       <div class="field">
-        <label>ชื่อลูกค้า <span class="req">*</span></label>
+        <label>ชื่อ - นามสกุลลูกค้า <span class="req">*</span></label>
         <input type="text" id="customerName" placeholder="ชื่อ - นามสกุลลูกค้า" required>
       </div>
-
-      <div class="field">
-        <label>HN ลูกค้า</label>
-        <input type="text" id="hn" placeholder="เช่น HN12345 (ถ้ามี)">
+      <div class="row">
+        <div class="field">
+          <label>ชื่อ CS ผู้รับเคส <span class="req">*</span></label>
+          <select id="csName" required>
+            <option value="" disabled selected>เลือก CS</option>
+            <option>ปูเป้</option><option>ไนซ์</option><option>มะมาย</option><option>แพรว</option>
+            <option>แคร์</option><option>แต้ว</option><option>ตุ๊ดตู่</option><option>นกยูง</option><option>เจ้าหญิง</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>สาขา <span class="req">*</span></label>
+          <select id="branch" required>
+            <option value="" disabled selected>เลือกสาขา</option>
+            <option>สาขาเซ็นทรัลลาดพร้าว (LP)</option>
+            <option>สาขาฟิวเจอร์พาร์ครังสิต (FR)</option>
+            <option>สาขาสยามสแควร์ (SQ)</option>
+            <option>สาขาเซ็นทรัลเวสต์เกต (WG)</option>
+            <option>สาขา BTS ศรีนครินทร์ (SR)</option>
+            <option>ไม่ระบุสาขา / ไม่ใช่ลูกค้าสาขา</option>
+          </select>
+        </div>
       </div>
 
+      <!-- 2 -->
+      <div class="section"><span class="num">2</span>ข้อมูลการทำหัตถการ</div>
       <div class="field">
-        <label>ชื่อ CS <span class="req">*</span></label>
-        <select id="csName" required>
-          <option value="" disabled selected>เลือก CS</option>
-          <option>ปูเป้</option>
-          <option>ไนซ์</option>
-          <option>มะมาย</option>
-          <option>แพรว</option>
-          <option>แคร์</option>
-          <option>แต้ว</option>
-          <option>ตุ๊ดตู่</option>
-          <option>นกยูง</option>
-          <option>เจ้าหญิง</option>
-        </select>
+        <label>วันที่ทำหัตถการ <span class="req">*</span></label>
+        <input type="date" id="procDate" required>
+        <div class="days" id="daysAfter"></div>
       </div>
-
       <div class="field">
-        <label>สาขา <span class="req">*</span></label>
-        <select id="branch" required>
-          <option value="" disabled selected>เลือกสาขา</option>
-          <option>สาขาเซ็นทรัลลาดพร้าว (LP)</option>
-          <option>สาขาฟิวเจอร์พาร์ครังสิต (FR)</option>
-          <option>สาขาสยามสแควร์ (SQ)</option>
-          <option>สาขาเซ็นทรัลเวสต์เกต (WG)</option>
-          <option>สาขา BTS ศรีนครินทร์ (SR)</option>
-          <option>ไม่ระบุสาขา / ไม่ใช่ลูกค้าสาขา</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label>ประเภท <span class="req">*</span></label>
-        <select id="category" required>
-          <option value="" disabled selected>เลือกประเภท</option>
-          <option>อาการทั่วไปหลังฉีด</option>
-          <option>อาการไม่ทั่วไป</option>
-          <option>ก้อน/บวม/ช้ำมากกว่าปกติ</option>
-          <option>อาการสุ่มเสี่ยง</option>
-          <option>ไม่เกี่ยวกับที่ฉีดไป</option>
-          <option>ไม่เห็นผล</option>
-          <option>คอมเพลน</option>
-          <option>คืนเงิน / เปลี่ยนแปลงคอร์ส</option>
-          <option>รูป BA</option>
+        <label>ประเภทหัตถการ <span class="req">*</span></label>
+        <select id="procType" required>
+          <option value="" disabled selected>เลือกหัตถการ</option>
+          <option>Botox / โบท็อก</option>
+          <option>Filler / ฟิลเลอร์</option>
+          <option>สลายฟิลเลอร์</option>
+          <option>Skin Booster</option>
+          <option>Ultraformer / UTFM</option>
+          <option>Oligio / Thermage</option>
+          <option>เครื่องเลเซอร์ / งานผิวอื่นๆ</option>
+          <option>ร้อยไหม</option>
+          <option>Fat / สลายไขมัน</option>
           <option>BM</option>
           <option>MJ</option>
-          <option>การปฏิบัติตัวหลังฉีด</option>
+          <option>อื่นๆ</option>
+        </select>
+        <input type="text" id="procOther" class="other" placeholder="ระบุหัตถการ">
+      </div>
+      <div class="field">
+        <label>บริเวณ <span class="req">*</span> <span class="hint">(เลือกได้หลายจุด)</span></label>
+        <div class="chips" id="areas">
+          <label class="chip"><input type="checkbox" value="หน้าผาก"><span>หน้าผาก</span></label>
+          <label class="chip"><input type="checkbox" value="ขมับ"><span>ขมับ</span></label>
+          <label class="chip"><input type="checkbox" value="ระหว่างคิ้ว"><span>ระหว่างคิ้ว</span></label>
+          <label class="chip"><input type="checkbox" value="ใต้ตา"><span>ใต้ตา</span></label>
+          <label class="chip"><input type="checkbox" value="หางตา"><span>หางตา</span></label>
+          <label class="chip"><input type="checkbox" value="จมูก"><span>จมูก</span></label>
+          <label class="chip"><input type="checkbox" value="แก้ม"><span>แก้ม</span></label>
+          <label class="chip"><input type="checkbox" value="ร่องแก้ม"><span>ร่องแก้ม</span></label>
+          <label class="chip"><input type="checkbox" value="ปาก"><span>ปาก</span></label>
+          <label class="chip"><input type="checkbox" value="คาง"><span>คาง</span></label>
+          <label class="chip"><input type="checkbox" value="กราม"><span>กราม</span></label>
+          <label class="chip"><input type="checkbox" value="คอ"><span>คอ</span></label>
+          <label class="chip"><input type="checkbox" value="ทั้งหน้า"><span>ทั้งหน้า</span></label>
+          <label class="chip"><input type="checkbox" value="ลำตัว"><span>ลำตัว</span></label>
+          <label class="chip"><input type="checkbox" value="อื่นๆ" id="areaOtherChk"><span>อื่นๆ</span></label>
+        </div>
+        <input type="text" id="areaOther" class="other" placeholder="ระบุบริเวณ">
+      </div>
+
+      <!-- 3 -->
+      <div class="section"><span class="num">3</span>ทีมที่ดูแล <span class="hint" style="font-weight:400;color:#9ca3af">(ไม่ทราบให้เว้นว่าง)</span></div>
+      <div class="row3">
+        <div class="field"><label>CR</label><input type="text" id="cr" placeholder="ชื่อ CR"></div>
+        <div class="field"><label>CA</label><input type="text" id="ca" placeholder="ชื่อ CA"></div>
+        <div class="field"><label>CC</label><input type="text" id="cc" placeholder="ชื่อ CC"></div>
+        <div class="field"><label>DR.</label><input type="text" id="dr" placeholder="หมอ"></div>
+        <div class="field"><label>N</label><input type="text" id="nurse" placeholder="พยาบาล"></div>
+      </div>
+
+      <!-- 4 -->
+      <div class="section"><span class="num">4</span>รายละเอียดเคส</div>
+      <div class="field">
+        <label>ประเภทเคส <span class="req">*</span></label>
+        <select id="category" required>
+          <option value="" disabled selected>เลือกประเภท</option>
+          <option>อาการทั่วไปหลังฉีด</option><option>อาการไม่ทั่วไป</option>
+          <option>ก้อน/บวม/ช้ำมากกว่าปกติ</option><option>อาการสุ่มเสี่ยง</option>
+          <option>ไม่เกี่ยวกับที่ฉีดไป</option><option>ไม่เห็นผล</option><option>คอมเพลน</option>
+          <option>คืนเงิน / เปลี่ยนแปลงคอร์ส</option><option>รูป BA</option><option>BM</option>
+          <option>MJ</option><option>การปฏิบัติตัวหลังฉีด</option>
         </select>
       </div>
-
       <div class="field">
         <label>รายละเอียดเคส <span class="req">*</span></label>
-        <textarea id="detail" placeholder="อธิบายรายละเอียดเคส..." required></textarea>
+        <textarea id="detail" placeholder="ลูกค้าแจ้งอะไร / ตอบไปแล้วว่าอะไร / ขั้นต่อไป" required></textarea>
       </div>
 
-      <button type="submit" id="submitBtn">ส่งเคส</button>
+      <button type="submit">ส่งเคส</button>
     </form>
 
-    <div id="msg"></div>
+    <div class="preview">
+      <h3>ตัวอย่างข้อความที่จะเด้งใน Teams</h3>
+      <div class="bubble" id="bubble"><span class="who">Workflows</span>เริ่มกรอกฟอร์มแล้วตัวอย่างจะขึ้นตรงนี้</div>
+    </div>
   </div>
 
 <script>
-  // HTTP URL ของ flow "VIP Case Form -> Teams CS x AI" (บัญชี megacs@)
+  const $ = id => document.getElementById(id);
+  $('date').valueAsDate = new Date();
+
+  // HN: numbers only
+  $('hn').addEventListener('input', e => {
+    const raw = e.target.value, clean = raw.replace(/\D/g, '');
+    $('hnErr').style.display = raw !== clean ? 'block' : 'none';
+    e.target.value = clean;
+    render();
+  });
+
+  // other fields
+  $('procType').addEventListener('change', () => {
+    $('procOther').style.display = $('procType').value === 'อื่นๆ' ? 'block' : 'none';
+  });
+  $('areaOtherChk').addEventListener('change', e => {
+    $('areaOther').style.display = e.target.checked ? 'block' : 'none';
+  });
+
+  // days after procedure
+  function daysAfter() {
+    const p = $('procDate').value, d = $('date').value;
+    if (!p || !d) return '';
+    const n = Math.round((new Date(d) - new Date(p)) / 86400000);
+    return n < 0 ? '⚠️ วันที่ทำหัตถการอยู่หลังวันแจ้งเคส' : `→ ลูกค้าแจ้งหลังทำ ${n} วัน (D+${n})`;
+  }
+
+  function thDate(v) {
+    if (!v) return '-';
+    const [y, m, d] = v.split('-');
+    return `${+d}/${+m}/${+y + 543}`;
+  }
+
+  function collect() {
+    const areas = [...document.querySelectorAll('#areas input:checked')]
+      .map(c => c.value === 'อื่นๆ' ? ($('areaOther').value || 'อื่นๆ') : c.value);
+    const proc = $('procType').value === 'อื่นๆ' ? ($('procOther').value || 'อื่นๆ') : $('procType').value;
+    return {
+      date: $('date').value, hn: $('hn').value, customerName: $('customerName').value,
+      csName: $('csName').value, branch: $('branch').value,
+      procedureDate: $('procDate').value, procedure: proc, area: areas.join(', '),
+      dr: $('dr').value, ca: $('ca').value, cc: $('cc').value, cr: $('cr').value, nurse: $('nurse').value,
+      category: $('category').value, detail: $('detail').value
+    };
+  }
+
+  function render() {
+    $('daysAfter').textContent = daysAfter();
+    const f = collect(), v = x => x || '-';
+    const n = f.procedureDate && f.date ? Math.round((new Date(f.date) - new Date(f.procedureDate)) / 86400000) : null;
+    $('bubble').innerHTML = '<span class="who">Workflows</span>' + [
+      '📋 เคส VIP ใหม่',
+      `วันที่: ${thDate(f.date)}`,
+      `ลูกค้า: ${v(f.customerName)}  ·  HN ${v(f.hn)}`,
+      `สาขา: ${v(f.branch)}`,
+      `▶️ หัตถการ: ${v(f.procedure)} · ${v(f.area)}`,
+      `วันที่ทำ: ${thDate(f.procedureDate)}${n !== null && n >= 0 ? ` (D+${n})` : ''}`,
+      `CR ${v(f.cr)} · CA ${v(f.ca)} · CC ${v(f.cc)} · DR ${v(f.dr)} · N ${v(f.nurse)}`,
+      `ประเภท: ${v(f.category)}`,
+      `รายละเอียด: ${v(f.detail)}`,
+      `CS: ${v(f.csName)}`
+    ].map(s => s.replace(/</g, '&lt;')).join('\n');
+  }
+  document.querySelectorAll('input,select,textarea').forEach(el => {
+    el.addEventListener('input', render); el.addEventListener('change', render);
+  });
+  render();
+
   const TEAMS_WEBHOOK_URL = "https://default6e3bad2b0568436188590d6886bcd4.60.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/c28e9ffa793449f7a700ebae02ec9da5/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=07Ccj5Nd46xlou5yLoKoyWAHVqia6t1tHLhTxIbaWgg";
 
-  const dateInput = document.getElementById('date');
-  dateInput.valueAsDate = new Date();
+  function buildMessage(f) {
+    const v = x => (x && String(x).trim()) || '-';
+    const esc = x => String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    const n = f.procedureDate && f.date ? Math.round((new Date(f.date) - new Date(f.procedureDate)) / 86400000) : null;
+    return [
+      '📋 เคส VIP ใหม่',
+      `วันที่: ${thDate(f.date)}`,
+      `ลูกค้า: ${v(f.customerName)}  ·  HN ${v(f.hn)}`,
+      `สาขา: ${v(f.branch)}`,
+      `▶️ หัตถการ: ${v(f.procedure)} · ${v(f.area)}`,
+      `วันที่ทำ: ${thDate(f.procedureDate)}${n !== null && n >= 0 ? ` (D+${n})` : ''}`,
+      `CR ${v(f.cr)} · CA ${v(f.ca)} · CC ${v(f.cc)} · DR ${v(f.dr)} · N ${v(f.nurse)}`,
+      `ประเภท: ${v(f.category)}`,
+      `รายละเอียด: ${v(f.detail)}`,
+      `CS: ${v(f.csName)}`
+    ].map(l => '<p>' + esc(l) + '</p>').join('');
+  }
 
-  const form = document.getElementById('vipForm');
-  const msg = document.getElementById('msg');
-  const btn = document.getElementById('submitBtn');
-
-  form.addEventListener('submit', async (e) => {
+  $('vipForm').addEventListener('submit', async e => {
     e.preventDefault();
-    msg.className = '';
-    msg.removeAttribute('style');
+    let ok = true;
+    document.querySelectorAll('[required]').forEach(el => {
+      const bad = !el.value;
+      el.classList.toggle('invalid', bad);
+      if (bad) ok = false;
+    });
+    if (!document.querySelector('#areas input:checked')) ok = false;
+    if (!ok) { alertBox('❌ กรอกช่องที่มี * ให้ครบ และเลือกบริเวณอย่างน้อย 1 จุด', false); return; }
 
-    const payload = {
-      date: document.getElementById('date').value,
-      customerName: document.getElementById('customerName').value,
-      hn: document.getElementById('hn').value.trim(),
-      csName: document.getElementById('csName').value,
-      branch: document.getElementById('branch').value,
-      category: document.getElementById('category').value,
-      detail: document.getElementById('detail').value
-    };
-
-    btn.disabled = true;
-    btn.textContent = 'กำลังส่ง...';
-
+    const f = collect();
+    const payload = { ...f, message: buildMessage(f) };
+    const btn = document.querySelector('button[type=submit]');
+    btn.disabled = true; btn.textContent = 'กำลังส่ง...';
     try {
       const res = await fetch(TEAMS_WEBHOOK_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
-      msg.textContent = '✅ ส่งเคสเรียบร้อยแล้ว';
-      msg.className = 'ok';
-      form.reset();
-      dateInput.valueAsDate = new Date();
+      alertBox('✅ ส่งเคสเรียบร้อยแล้ว', true);
+      $('vipForm').reset();
+      document.querySelectorAll('.other').forEach(x => x.style.display = 'none');
+      $('date').valueAsDate = new Date();
+      render();
     } catch (err) {
-      msg.textContent = '❌ ส่งไม่สำเร็จ กรุณาลองใหม่ (' + err.message + ')';
-      msg.className = 'err';
+      alertBox('❌ ส่งไม่สำเร็จ กรุณาลองใหม่ (' + err.message + ')', false);
     } finally {
-      btn.disabled = false;
-      btn.textContent = 'ส่งเคส';
+      btn.disabled = false; btn.textContent = 'ส่งเคส';
     }
   });
+  function alertBox(t, ok) {
+    let b = document.getElementById('msg');
+    if (!b) { b = document.createElement('div'); b.id = 'msg'; document.querySelector('form').after(b); }
+    b.textContent = t;
+    b.style.cssText = `margin:0 20px 16px;padding:12px;border-radius:10px;font-size:14px;text-align:center;${ok ? 'background:#ecfdf5;color:#047857;border:1px solid #a7f3d0' : 'background:#fef2f2;color:#b91c1c;border:1px solid #fecaca'}`;
+  }
 </script>
 </body>
 </html>
