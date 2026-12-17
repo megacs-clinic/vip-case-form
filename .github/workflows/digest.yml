@@ -1,0 +1,12 @@
+name: Morning VIP follow-up digest
+on:
+  schedule:
+    - cron: '30 0 * * *'   # 07:30 Bangkok time daily
+  workflow_dispatch:
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask Power Automate to post today's follow-up list to Teams
+        run: |
+          curl -sS -f -X POST -H "Content-Type: application/json" --data '{"action":"digest"}' "https://default6e3bad2b0568436188590d6886bcd4.60.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/c28e9ffa793449f7a700ebae02ec9da5/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=07Ccj5Nd46xlou5yLoKoyWAHVqia6t1tHLhTxIbaWgg"
